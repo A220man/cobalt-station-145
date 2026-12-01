@@ -15,3 +15,7 @@ Status: in_progress
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
 
+Implementation: `src/cobalt_station/api/agents.py:max_length constraint on path fields`
+
+Tests: `tests/test_workspace_isolation.py:test_create_file_with_too_long_path_fails`
+
