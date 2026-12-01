@@ -183,3 +183,15 @@ async def test_list_agents(client: AsyncClient):
     assert "list_test_1" in agent_ids
     assert "list_test_2" in agent_ids
 
+
+
+@pytest.mark.asyncio
+async def test_create_file_with_too_long_path_fails(client: AsyncClient):
+    """Test that creating a file with a path longer than max_length fails."""
+    await client.post("/api/agents", json={"agent_id": "test_agent"})
+    long_path = "a" * 501 + ".txt"
+    response = await client.post(
+        "/api/agents/test_agent/files/create",
+        json={"path": long_path, "content": "test"}
+    )
+    assert response.status_code == 422

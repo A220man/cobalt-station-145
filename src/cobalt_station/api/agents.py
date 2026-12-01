@@ -56,13 +56,13 @@ class FileReadResponse(BaseModel):
 
 class FileWriteRequest(BaseModel):
     """File write request."""
-    path: str = Field(..., min_length=1)
+    path: str = Field(..., min_length=1, max_length=500)
     content: str
 
 
 class FileCreateRequest(BaseModel):
     """File create request."""
-    path: str = Field(..., min_length=1)
+    path: str = Field(..., min_length=1, max_length=500)
     content: str = ""
 
 
